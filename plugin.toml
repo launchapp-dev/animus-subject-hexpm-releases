@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-hexpm-releases"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Hex.pm package releases subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-hexpm-releases"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "hexpm.release/list",
+  "hexpm.release/get",
+  "hexpm.release/schema",
+  "health/check",
+]
+subject_kinds = ["hexpm.release"]
+
+[[env]]
+key = "HEXPM_PACKAGE"
+description = "Hex.pm package name, for example ecto."
+required = true
+
+[[env]]
+key = "HEXPM_API_URL"
+description = "Optional Hex.pm API base URL. Defaults to https://hex.pm/api."
+required = false
+
+[[env]]
+key = "HEXPM_VERSION"
+description = "Optional local package release version filter."
+required = false
+
+[[env]]
+key = "HEXPM_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "HEXPM_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
